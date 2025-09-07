@@ -1696,7 +1696,7 @@
     <!-- Navigation -->
     <nav id="navbar">
         <div class="nav-container">
-            <a href="#" class="logo glitch">Portfolio</a>
+            <a href="#" class="logo glitch">Aum's Portfolio</a>
             <ul class="nav-links">
                 <li><a href="#about" class="nav-link interactive">About</a></li>
                 <li><a href="#projects" class="nav-link interactive">Projects</a></li>
@@ -1718,15 +1718,15 @@
             <div class="hero-content">
                 <h1 id="typing-text">Aum Panchal</h1>
                 <p class="subtitle">
-                    Skilled in building secure, scalable applications with expertise in software engineering, cloud computing, and cybersecurity. Strong communicator and team player with a problem-solving mindset and a passion for innovation.
+                    Skilled in building secure, scalable applications with expertise in cybersecurity, cloud computing, and software engineering. Strong communicator and team player with a problem-solving mindset and a passion for innovation.
                 </p>
                 <div class="hero-buttons">
-                    <a href="https://drive.google.com/file/d/1Rxu5SOB1arf6-t71fcuE6uYGWj8JtPG6/view?usp=sharing" target="_blank" class="btn-primary interactive">My Resume</a>
+                    <a href="https://drive.google.com/file/d/1R3Qi4kObRswSw1UD8U4N6EsPgY2qXv07/view?usp=sharing" target="_blank" class="btn-primary interactive">My Resume</a>
                     <a href="#projects" class="btn-secondary interactive">View Projects</a>
                 </div>
             </div>
             <div class="hero-image">
-                <img src="C:\Users\aumpa\OneDrive\Desktop\Images\Aum.jpg" alt="Profile Photo" class="interactive">
+                <img src="images/Aum.jpg" alt="Profile Photo" class="interactive">
             </div>
         </div>
     </section>
@@ -1741,7 +1741,7 @@
                         I'm a Computer Science Engineer specializing in Cybersecurity, Cloud Computing, Generative AI, and Full-Stack Development. I have hands-on experience with Python, Java, JavaScript, HTML/CSS, and MySQL, along with knowledge of security standards like ISO 27000, NIST, HIPAA, and PCI-DSS.
                     </p>
                     <p class="about-text">
-                        My academic foundation spans DBMS, OS, Networks, Cloud, and Malware Analysis, enabling me to build secure and scalable solutions. I'm passionate about ethical hacking and the transformative potential of Generative AI. With strong skills in problem-solving, design thinking, and collaboration, I enjoy working on innovative projects.
+                        My academic foundation spans DBMS, OS, Networks, Cloud, Cybersecurity and Malware Analysis, enabling me to build secure and scalable solutions. I'm passionate about ethical hacking and the transformative potential of Generative AI. With strong skills in problem-solving, design thinking, and collaboration, I enjoy working on innovative projects.
                     </p>
                     <p class="about-text">
                         Fluent in five languages, I thrive in diverse environments and aim to contribute to cutting-edge, secure, and impactful technologies.
@@ -1999,7 +1999,7 @@
             <div class="experience-timeline" id="experience-timeline">
                 <div class="timeline-item">
                     <h3>Cloud Security Analyst</h3>
-                    <div class="company">🔒 Suronex CloudSafe Private Limited</div>
+                    <div class="company">🔒 Suronex Private Limited</div>
                     <div class="date">Apr. 2025 - Sept. 2025</div>
                     <p>As a Cloud Security Analyst intern at Suronex, I led vulnerability assessment initiatives by integrating Project Discovery's Nuclei, Naabu, and CVEMAP tools to automate multi-cloud scanning across AWS, GCP, and Azure. Correlated CVEs with compliance standards like NIST, PCI-DSS, and ISO 27001. I also mapped 500+ cloud controls to CIS benchmarks, researched CIEM and SSPM implementations, and integrated Okta as the Identity Provider with 100+ security controls. I have also worked on hardening Kubernetes security aligned with NSA guidelines, while actively contributing to both frontend development and backend security logic.</p>
                 </div>
@@ -2028,7 +2028,7 @@
             <div class="education-grid">
                 <div class="education-card interactive">
                     <h3>Bachelor of Technology in Computer Science and Engineering</h3>
-                    <div class="institution">🏛️ Vellore Institute of Technology | Sept. 2022 - Jun. 2026</div>
+                    <div class="institution">🏛️ Vellore Institute of Technology | Sept. 2022 - May 2026</div>
                     <p>Pursuing my degree at VIT Amaravati, Andhra Pradesh with focus on Cybersecurity, Cloud Computing, and Software Development. Currently maintaining a strong academic record while actively participating in technical clubs and competitive programming events.</p>
                 </div>
 
@@ -2327,6 +2327,29 @@
                 }
             });
         });
+
+        // Debounce scroll events for better performance
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Use Intersection Observer more efficiently
+const observerCallback = (entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target); // Stop observing after animation
+        }
+    });
+};
 
         // Enhanced Intersection Observer for animations
         const observerOptions = {
